@@ -9,6 +9,10 @@
 <body>
 
     <header>
+        <button id="btn-tema" class="btn-tema">
+            <img id="img-tema" src="snoopy-despierto.png" alt="Snoopy despierto">
+            <span id="texto-tema">Modo Claro</span>
+        </button>
         <img src="foto-perfil.jpg" alt="Foto de perfil de Lidia Soledad Choque Yelma" class="foto-perfil">
         <h1>Lidia Soledad Choque Yelma</h1>
         <p class="titulo-profesional">Estudiante de 4.º Semestre de Ingeniería de Sistemas</p>
@@ -58,7 +62,7 @@
             <ul>
                 <li>
                     <strong>Hoja de Vida Web Personal:</strong> Desarrollo de currículum interactivo utilizando HTML5 semántico, CSS3 (Flexbox y modelo de caja) desplegado en servidor local XAMPP.
-                    <a href="https://github.com/lidiasoledad137-cpu/hoja-vida/tree/main/hoja_vida" target="_blank">Ver repositorio</a>
+                    <a href="https://github.com" target="_blank">Ver repositorio</a>
                 </li>
                 <li>
                     <strong>Sistema de Gestión en Consola (Java):</strong> Aplicación académica orientada a objetos para el registro y control de datos utilizando estructuras de datos básicas.
@@ -83,9 +87,42 @@
         <p>&copy; 2026 Lidia Soledad Choque Yelma. Todos los derechos reservados.</p>
         <p>
             <a href="mailto:lidiasoledad137@gmail.com">Enviar correo</a> |
-            <a href="https://github.com/lidiasoledad137-cpu" target="_blank">GitHub</a>
+            <a href="https://github.com" target="_blank">GitHub</a>
         </p>
     </footer>
 
+    <script>
+        const btnTema = document.getElementById('btn-tema');
+        const imgTema = document.getElementById('img-tema');
+        const textoTema = document.getElementById('texto-tema');
+        const body = document.body;
+
+        function actualizarBoton(esOscuro) {
+            if (esOscuro) {
+                imgTema.src = 'snoopy-dormido.png';
+                imgTema.alt = 'Snoopy dormido';
+                textoTema.textContent = 'Modo Oscuro';
+            } else {
+                imgTema.src = 'snoopy-despierto.png';
+                imgTema.alt = 'Snoopy despierto';
+                textoTema.textContent = 'Modo Claro';
+            }
+        }
+
+        if (localStorage.getItem('tema') === 'oscuro') {
+            body.classList.add('modo-oscuro');
+            actualizarBoton(true);
+        }
+
+        btnTema.addEventListener('click', () => {
+            body.classList.toggle('modo-oscuro');
+            const esOscuro = body.classList.contains('modo-oscuro');
+            actualizarBoton(esOscuro);
+            localStorage.setItem('tema', esOscuro ? 'oscuro' : 'claro');
+        });
+    </script>
+
 </body>
 </html>
+
+
